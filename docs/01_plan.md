@@ -2,7 +2,7 @@
 
 ## Ringkasan
 
-HabitCLI adalah aplikasi habit tracker berbasis command line yang ditulis dengan Python. Pengguna dapat mencatat kebiasaan harian, memantau progres, dan melihat riwayatnya langsung dari terminal.
+HabitCLI adalah aplikasi habit tracker berbasis command line yang ditulis dengan Python. Pengguna dapat mencatat kebiasaan harian, memantau progres, dan melihat riwayatnya langsung dari terminal. Data dari habit yang telah di tracking akan tersimpan di `data.json`.
 
 ## Latar Belakang
 
