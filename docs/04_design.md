@@ -219,7 +219,7 @@ App menampilkan pesan penutup lalu berhenti.
 ```bash
 Data tersimpan. Sampai jumpa!
 ```
-Tidak ada proses penyimpanan tambahan saat keluar, karena data sudah disimpan setiap kali ada perubahan.
+Tidak ada proses penyimpanan tambahan saat keluar, karena data sudah disimpan setiap kali ada perubahan. Keluar tidak dibuat sebagai use case tersendiri karena bukan fitur pencatatan habit dan tidak ada di functional requirements.
 
 ### Pembatalan Aksi
 Pada setiap prompt isian (nama, tipe, target harian, nomor habit, dan nilai progress), user dapat memasukkan `0` untuk membatalkan aksi. App menampilkan "Aksi dibatalkan" lalu kembali ke main menu.
@@ -280,7 +280,7 @@ Berikut pesan error untuk tiap data dan aksi selanjutnya dari App
 |`habit_manager`|tambah dan hapus habit, buat id unik, hapus log milik habit yang dihapus|FR-01 <br> FR-02| UC1, UC2 |
 |`tracker`| catat boolean selesai dan progress habit| FR-03 <br> FR-04| UC3, UC4 |
 |`stats`| menghitung statistik habit harian| FR-05| UC5 |
-|`validator`| memeriksa input sesuai aturan, mengembalikan hasil valid atau pesan error | NFR-03 <br> NFR-04 | UC6 |
+|`validator`| memeriksa input sesuai aturan, mengembalikan hasil valid atau pesan error | NFR-04 | UC6 |
 |`menu`|tampilkan header, menu, daftar, statistik, pesan, dan membaca input (termasuk mengulang input sampai valid atau dibatalkan) | NFR-03 <br> NFR-04 <br> NFR-05 | semua UC |
 |`main`| loop utama, memanggil handler untuk tiap pilihan menu, memuat dan menyimpan data | semua | semua UC |
 
@@ -383,7 +383,7 @@ Setiap fungsi mengembalikan `(True, nilai_terkonversi)` jika valid, atau `(False
 
 | Fungsi | Keterangan |
 |---|---|
-| `main()` | Memuat data, menampilkan peringatan jika ada, menjalankan loop menu |
+| `main()` | Memuat data, menampilkan peringatan jika ada, menjalankan loop menu, dan menangkap `KeyboardInterrupt` dan `EOFError` agar app keluar dengan rapi |
 | `handle_add_habit(data)` | Alur UC1 |
 | `handle_delete_habit(data)` | Alur UC2 |
 | `handle_mark_done(data, today)` | Alur UC3 |
@@ -463,6 +463,7 @@ Hanya `storage` yang menyentuh `data.json`, dan hanya `menu` yang berinteraksi l
 4. Jika handler mengubah data, panggil `save_data()`. Jika gagal, tampilkan pesan error. Jika user membatalkan aksi (`0`), tidak ada data yang diubah.
 5. Tampilkan hasil, tunggu Enter, lalu kembali ke langkah 2.
 6. Jika pilihan `0`, tampilkan pesan penutup lalu hentikan app.
+7. Jika user menekan Ctrl+C atau input ditutup (EOF) di langkah mana pun, `main()` menangkap `KeyboardInterrupt` atau `EOFError`, menampilkan pesan penutup, lalu menghentikan app tanpa pesan error Python. Data tidak hilang karena disimpan setiap ada perubahan, dan aksi yang belum selesai tidak mengubah data.
 
 ### Contoh alur: Tambah Progress (UC4)
 ```
@@ -491,18 +492,18 @@ Bagian ini berisi hal-hal yang ditemukan saat menyusun desain. **Konflik** adala
 - [x] **K3. "Nomor habit" vs "id habit".** Selesai: user memilih habit lewat **nomor urut** pada daftar, sedangkan id hanya dipakai internal. Kata "nomor habit" di UC2, UC3, dan UC4 sudah sesuai, jadi use case tidak perlu diubah.
 - [x] **K4. Counter id dimulai dari 0, tetapi contoh data memakai id 1.** Selesai: `last_id` dimulai dari 0 dan habit pertama mendapat id 1. Karena id tidak ditampilkan ke user, ini tidak memengaruhi tampilan maupun opsi batal `0`.
 - [x] **K5. NFR-03 dan NFR-04 tumpang tindih.** Selesai: NFR-03 kini hanya tentang menu bernomor, sedangkan penolakan input tidak valid ada di NFR-04.
-- [ ] **K6. Cakupan UC6 lebih sempit dari kebutuhan.** UC6 dan diagram hanya menyebut dipanggil oleh UC1 dan UC4, padahal UC2 dan UC3 juga memvalidasi nomor habit, dan semua aksi memvalidasi pilihan menu. UC6 juga belum memuat aturan konfirmasi y/n. Usul: hubungkan UC6 dengan UC2 dan UC3 di diagram, tambahkan aturan y/n, dan perbarui kalimat "dipanggil oleh". *File terkait:* `use_cases.md`, `use_case_diagram.jpg`.
+- [ ] **K6. Cakupan UC6 lebih sempit dari kebutuhan.** Use case sudah diperbarui: UC6 dipanggil oleh UC1 sampai UC4 dan saat memilih menu utama, serta memuat aturan y/n. *Tersisa:* tambahkan garis `«include»` dari UC2 dan UC3 ke UC6 di `use_case_diagram.jpg`.
 - [x] **K7. Penanganan `data.json` rusak hanya ada di UC5.** Selesai: perilaku file rusak (cadangan ke `data.json.bak`, lanjut dengan data kosong) sudah dimasukkan ke use case sebagai kondisi awal. NFR-02 tetap singkat ("aplikasi tidak crash"), dan rincian caranya ada di bagian "Keadaan ketika file bermasalah".
-- [ ] **K8. Penamaan tidak seragam.** Diagram memakai "UC04 Menambah Proses Habit Numerik" sedangkan `use_cases.md` memakai "UC4: Tambah Progress Habit Numerik" ("Proses" vs "Progress"). Diagram juga memakai aktor "Pengguna" sedangkan teks memakai "User", dan penomoran UC01 vs UC1. Sebaiknya diseragamkan. *File terkait:* `use_case_diagram.jpg`, `use_cases.md`.
+- [x] **K8. Penamaan tidak seragam.** Teks `use_cases.md` sudah seragam (aktor "User", UC1 sampai UC6, "Progress"). *Tersisa:* perbarui `use_case_diagram.jpg` ("UC04 Menambah Proses" menjadi "Progress", "UC05" menjadi "Lihat Statistik Hari Ini", "Pengguna" menjadi "User", "UC01" menjadi "UC1", "includes" menjadi `«include»`).
 - [x] **K9. `01_plan.md` menjanjikan riwayat, requirement tidak memuatnya.** Selesai: "riwayat" pada plan dimaksudkan sebagai riwayat hari ini, yaitu statistik harian (FR-05), sehingga tidak perlu requirement baru.
 
 ### Saran perbaikan
 
-- [ ] **S1. Definisikan "tercapai" untuk habit numerik.** UC5 menampilkan "jumlah habit yang tercapai" tanpa definisi. Desain ini memakai progress >= target (lihat Aksi 5). *Tersisa:* pastikan UC5 memuat definisi ini. *File terkait:* `use_cases.md`.
-- [ ] **S2. Tegaskan bahwa progress boleh melebihi target.** FR-04 dan desain sudah memuatnya (contoh `10/8`). *Tersisa:* tambahkan alternative flow di UC4 ("total melebihi target: tetap disimpan dan ditampilkan, bukan error"). *File terkait:* `use_cases.md`.
+- [x] **S1. Definisikan "tercapai" untuk habit numerik.** Selesai: UC5 memuat definisi tercapai (boolean sudah selesai, atau progress numerik >= target).
+- [x] **S2. Tegaskan bahwa progress boleh melebihi target.** Selesai: UC4 memuat alternative flow "total melebihi target: bukan error, tetap disimpan dan ditampilkan".
 - [x] **S3. Definisikan "hari ini".** Selesai: catatan di `02_requirements.md` menyebut "hari ini" adalah tanggal pada jam sistem lokal dan ditentukan ulang setiap aksi. Desain mengikutinya (`today` dihitung di `main` pada setiap aksi).
-- [ ] **S4. Aturan nama.** Desain ini membuang spasi di awal dan akhir nama dan menganggap "Baca Buku" dan "baca buku" sebagai nama yang sama. Tambahkan ke aturan UC6 agar konsisten saat pengujian. *File terkait:* `use_cases.md`.
-- [ ] **S5. Opsi batal (`0`) di semua prompt.** Memasukkan `0` pada prompt mana pun (nama, tipe, target, nomor habit, nilai progress) membatalkan aksi dan kembali ke main menu tanpa mengubah data. Sudah ada di desain (bagian "Pembatalan Aksi") dan NFR-05. *Tersisa di use case:* tambahkan alternative flow "Aksi dibatalkan" di UC1 sampai UC4, ubah wrong input target (UC1) dan nilai progress (UC4) dari "bukan angka, negatif, atau nol" menjadi "bukan angka atau negatif" (nol sekarang berarti batal), dan tambahkan aturan di UC6 bahwa `0` diperiksa lebih dulu sebelum aturan lain. *File terkait:* `use_cases.md`.
-- [ ] **S6. Pesan yang belum didefinisikan di use case.** Pesan untuk menu utama yang tidak valid, "Masukkan y atau n", "Penghapusan dibatalkan", "Aksi dibatalkan", dan "Gagal menyimpan data" dibuat dalam desain ini. Tambahkan ke use case agar test case di `05_testing.md` punya acuan yang sama. *File terkait:* `use_cases.md`, `05_testing.md`.
-- [ ] **S7. Ctrl+C dan akhir input (EOF).** Jika user menekan Ctrl+C atau input ditutup, Python akan menampilkan error panjang. Usul: tangkap `KeyboardInterrupt` dan `EOFError` di `main()` dan keluar dengan rapi, selaras dengan semangat NFR-02 dan NFR-04. *File terkait:* `04_design.md`, kode `main.py`.
-- [ ] **S8. Perjelas arti "nomor habit" di use case.** Karena UC3 dan UC4 hanya menampilkan habit boolean atau numerik, nomornya mengacu pada daftar yang sedang ditampilkan (bukan daftar seluruh habit). Tambahkan satu kalimat ini di UC2, UC3, dan UC4. *File terkait:* `use_cases.md`.
+- [x] **S4. Aturan nama.** Selesai: UC1 dan UC6 memuat aturan nama (spasi di awal dan akhir dibuang, huruf besar dan kecil dianggap sama).
+- [x] **S5. Opsi batal (`0`) di semua prompt.** Selesai: UC1 sampai UC4 memuat alternative flow "Aksi dibatalkan", wrong input target dan progress diubah menjadi "bukan angka atau negatif", dan UC6 memeriksa `0` lebih dulu.
+- [x] **S6. Pesan yang belum didefinisikan di use case.** Selesai: pesan menu utama tidak valid, "Masukkan y atau n", "Penghapusan dibatalkan", "Aksi dibatalkan", dan "Gagal menyimpan data" sudah ada di `use_cases.md`. *Catatan:* `05_testing.md` memakai pesan yang sama.
+- [ ] **S7. Ctrl+C dan akhir input (EOF).** Design sudah diperbarui (Alur utama langkah 7 dan fungsi `main()`). *Tersisa:* implementasi `try/except` untuk `KeyboardInterrupt` dan `EOFError` di `main.py`.
+- [x] **S8. Perjelas arti "nomor habit" di use case.** Selesai: UC2 sampai UC4 dan bagian Ketentuan Umum menyebut bahwa nomor mengacu pada daftar yang sedang ditampilkan.
