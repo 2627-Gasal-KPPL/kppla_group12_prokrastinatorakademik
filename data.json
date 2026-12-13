@@ -1,0 +1,11 @@
+{
+  "last_id": 1,
+  "habits": [
+    {
+      "id": 1,
+      "name": "Baca buku",
+      "type": "boolean"
+    }
+  ],
+  "logs": []
+}
