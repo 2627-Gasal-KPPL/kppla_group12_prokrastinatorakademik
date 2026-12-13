@@ -23,10 +23,10 @@ Proyek ini memakai metode Waterfall. Fitur aplikasi kecil dan sudah jelas sejak 
 | Plan | Tri Zuyyina, Husna 'Akifah |
 | Requirements | Tri Zuyyina |
 | Use case | Husna `Akifah |
-| Design | Husna 'Akifah |
+| Design | Tri Zuyyina |
 | Code | Tri Zuyyina, Husna 'Akifah |
 | Test | Tri Zuyyina |
-| README dan slides | Tri Zuyyina, Husna 'Akifah |
+| README dan slides | Husna 'Akifah |
 
 ## Jadwal
 

@@ -68,6 +68,12 @@
 ## UC5: Lihat Statistik Harian
 - **Actor:** User
 - **Requirement:** FR-05, NFR-01, NFR-02
+- **Precondition:**
+  1. App sudah berjalan dan menampilkan main menu
+  2. Data sudah dimuat dari `data.json` saat app dimulai:
+     - `data.json` belum ada atau kosong: app memakai data kosong
+     - `data.json` rusak: app menyimpan file lama sebagai `data.json.bak`, menampilkan peringatan, lalu memakai data kosong
+- **Postcondition:** Data di `data.json` tidak berubah (UC5 hanya menampilkan)
 - **Main steps:**
   1. User memilih menu "Statistik harian"
   2. App membaca data hari ini dari `data.json`
