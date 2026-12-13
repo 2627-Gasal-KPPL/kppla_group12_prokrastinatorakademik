@@ -492,9 +492,9 @@ Bagian ini berisi hal-hal yang ditemukan saat menyusun desain. **Konflik** adala
 - [x] **K3. "Nomor habit" vs "id habit".** Selesai: user memilih habit lewat **nomor urut** pada daftar, sedangkan id hanya dipakai internal. Kata "nomor habit" di UC2, UC3, dan UC4 sudah sesuai, jadi use case tidak perlu diubah.
 - [x] **K4. Counter id dimulai dari 0, tetapi contoh data memakai id 1.** Selesai: `last_id` dimulai dari 0 dan habit pertama mendapat id 1. Karena id tidak ditampilkan ke user, ini tidak memengaruhi tampilan maupun opsi batal `0`.
 - [x] **K5. NFR-03 dan NFR-04 tumpang tindih.** Selesai: NFR-03 kini hanya tentang menu bernomor, sedangkan penolakan input tidak valid ada di NFR-04.
-- [ ] **K6. Cakupan UC6 lebih sempit dari kebutuhan.** Use case sudah diperbarui: UC6 dipanggil oleh UC1 sampai UC4 dan saat memilih menu utama, serta memuat aturan y/n. *Tersisa:* tambahkan garis `«include»` dari UC2 dan UC3 ke UC6 di `use_case_diagram.jpg`.
+- [x] **K6. Cakupan UC6 lebih sempit dari kebutuhan.** Selesai: Use case sudah diperbarui: UC6 dipanggil oleh UC1 sampai UC4 dan saat memilih menu utama, serta memuat aturan y/n serta menambahkan garis `«include»` dari UC2 dan UC3 ke UC6 di `use_case_diagram.jpg`.
 - [x] **K7. Penanganan `data.json` rusak hanya ada di UC5.** Selesai: perilaku file rusak (cadangan ke `data.json.bak`, lanjut dengan data kosong) sudah dimasukkan ke use case sebagai kondisi awal. NFR-02 tetap singkat ("aplikasi tidak crash"), dan rincian caranya ada di bagian "Keadaan ketika file bermasalah".
-- [x] **K8. Penamaan tidak seragam.** Teks `use_cases.md` sudah seragam (aktor "User", UC1 sampai UC6, "Progress"). *Tersisa:* perbarui `use_case_diagram.jpg` ("UC04 Menambah Proses" menjadi "Progress", "UC05" menjadi "Lihat Statistik Hari Ini", "Pengguna" menjadi "User", "UC01" menjadi "UC1", "includes" menjadi `«include»`).
+- [x] **K8. Penamaan tidak seragam.** Selesai: memperbarui `use_case_diagram.jpg` ("UC04 Menambah Proses" menjadi "Progress", "UC05" menjadi "Lihat Statistik Hari Ini", "Pengguna" menjadi "User", "UC01" menjadi "UC1", "includes" menjadi `«include»`).
 - [x] **K9. `01_plan.md` menjanjikan riwayat, requirement tidak memuatnya.** Selesai: "riwayat" pada plan dimaksudkan sebagai riwayat hari ini, yaitu statistik harian (FR-05), sehingga tidak perlu requirement baru.
 
 ### Saran perbaikan
